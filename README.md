@@ -60,8 +60,9 @@ report (the November 2026 numbers come from the Preliminary Design Review).
 
 - In "Made by hand", Cut, Fold, Print and Drop are the team's own photos (`assets/shop/`). Rivet
   is still a credited stock picture; swap it when the team has its own.
-- The Umami tracker loads from `umami.owenbramley.com` (the public tracker host); the dashboard
-  stays private on the tailnet.
+- The Umami tracker (`script.js`, with error reports) and the replay/heatmap recorder (`recorder.js`)
+  load from `umami.owenbramley.com`, the public relay. Never use the `dashboard…ts.net:8443` URL that
+  Umami's own tracking-code page shows: it answers only on the tailnet. The dashboard stays private.
 
 ## Credits
 
