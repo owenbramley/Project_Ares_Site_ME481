@@ -1,0 +1,6 @@
+# bramble-deploy settings for this project (see Bramblebush/bramble-deploy/README.md)
+name = "ares-site"          # image name in the cluster registry
+service = "ares_site"       # Swarm service to update
+platform = "linux/arm64"
+dockerfile = "Dockerfile"
+context = "."
