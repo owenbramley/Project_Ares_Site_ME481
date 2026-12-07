@@ -89,7 +89,7 @@ p { text-wrap: pretty; }
 /* In the flow under the copy, so a short or narrow screen pushes the folders down instead of
    sliding them under the text. The tabs stick up 40px, hence the top margin. */
 .folders { position: relative; z-index: 1; flex: 1 0 auto; margin: clamp(64px, 9svh, 7rem) 7% 0; --off: clamp(40px, 6.4svh, 64px);
-  min-height: max(calc(100svh - 27rem), calc(5 * var(--off) + 9rem)); }
+  min-height: max(calc(100svh - 27rem), calc(6 * var(--off) + 9rem)); }
 .folder {
   position: absolute; left: 0; right: 0; bottom: 0;
   top: calc(var(--n) * var(--off));
@@ -457,13 +457,14 @@ a.folder:focus-visible .folder__tab, .folder__tab:focus-visible { outline: none;
   .hero__mark { justify-self: start; }
   .hero__copy { padding-top: 4.5rem; }
   .hero__copy h1 { white-space: normal; }
-  .folders { margin-inline: 0; margin-top: 56px; --off: 44px; min-height: calc(5 * var(--off) + 8rem); }
+  .folders { margin-inline: 0; margin-top: 56px; --off: 44px; min-height: calc(6 * var(--off) + 8rem); }
   .folder__tab { height: 32px; font-size: var(--step-small); padding: 0 1rem; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%); }
   .folder:nth-child(1) .folder__tab { left: 3%; }
   .folder:nth-child(2) .folder__tab { left: auto; right: 3%; }
   .folder:nth-child(3) .folder__tab { left: 3%; }
   .folder:nth-child(4) .folder__tab { left: auto; right: 3%; }
   .folder:nth-child(5) .folder__tab { left: 3%; }
+  .folder:nth-child(6) .folder__tab { left: auto; right: 3%; }
   .folder--front .button { left: 16px; top: 20px; }
   .hero__lander { width: 50vw; right: 2%; bottom: -1svh; }
 
@@ -676,4 +677,72 @@ li:last-child > .files__row { border-bottom: 0; }
   .files__tops { grid-template-columns: 1fr 1fr; }
   .files__top { min-height: 2.75rem; padding: 0.5rem 0.8rem; font-size: var(--step-small); }
   .files__list { max-height: 26rem; }
+}
+
+/* ============ CDR: what changed since the PDR ============ */
+.cdr { background: var(--shell); color: var(--paper); padding-block: var(--section); }
+.cdr__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start; }
+.cdr__head { grid-column: 1 / 8; }
+.cdr__kicker { color: var(--sun); font-weight: 500; margin-bottom: 1rem; }
+.cdr__lede { margin-top: 1.4rem; max-width: 46ch; }
+.cdr h3 { font-size: var(--step-lead); line-height: 1.15; letter-spacing: -0.02em; }
+
+.cdr__pair { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: end; }
+.cdr__then, .cdr__now { display: flex; flex-direction: column; }
+.cdr__then img, .cdr__now img { width: 100%; object-fit: contain; padding: 6%; background: var(--bone-2);
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%, 0 var(--c)); }
+.cdr__then img { aspect-ratio: 4 / 3; background: rgb(245 245 243 / 0.14); }
+.cdr__now img { aspect-ratio: 4 / 3; background: var(--sun); }
+.cdr__pair p { display: flex; justify-content: space-between; margin-top: 0.6rem; }
+.cdr__then p { color: rgb(245 245 243 / 0.72); }
+
+.shifts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: clamp(3rem, 6vw, 5rem); }
+.shift { display: flex; flex-direction: column; gap: 1rem; padding: 28px; background: var(--paper); color: var(--ink);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); }
+.shift__tag { color: var(--rust); font-weight: 500; }
+.shift dl { display: grid; gap: 0.9rem; }
+.shift dl div { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.8rem; }
+.shift dt { font-weight: 500; font-size: var(--step-small); padding-top: 0.2em; }
+.shift dd { margin: 0; }
+.shift dl div:first-child dd { color: rgb(18 20 28 / 0.62); text-decoration: line-through; text-decoration-color: rgb(184 64 26 / 0.55); text-decoration-thickness: 1px; }
+.shift dl div:last-child dt { color: var(--shell); }
+.shift__why { margin-top: auto; padding-top: 0.8rem; border-top: 1px solid var(--bone-2); }
+
+.cdr__also { grid-column: 1 / 7; margin-top: clamp(3rem, 6vw, 5rem); }
+.cdr__list { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
+.cdr__list li { position: relative; padding-left: 1.4rem; max-width: 56ch; }
+.cdr__list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.62em; height: 0.5em; background: var(--sun); clip-path: polygon(22% 0, 78% 0, 100% 34%, 100% 100%, 0 100%, 0 34%); }
+.cdr__list strong { font-weight: 500; }
+
+.cdr__stats { grid-column: 7 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: clamp(3rem, 6vw, 5rem); }
+.cdr__stat { display: flex; flex-direction: column; gap: 0.8rem; padding: 24px; color: var(--ink);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); }
+.cdr__stat--money { background: var(--sun); }
+.cdr__stat--mass { background: var(--rust); color: var(--paper); }
+.cdr__stat--rel { grid-column: 1 / -1; background: var(--bone); }
+.cdr__stat .head { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.25rem); }
+.bars--rel i::after { background: var(--shell); }
+
+.cdr__road { grid-column: 1 / 7; margin-top: clamp(3rem, 6vw, 5rem); }
+.cdr__road .timeline { margin-top: 1.2rem; }
+.cdr__risks { grid-column: 7 / -1; margin-top: clamp(3rem, 6vw, 5rem); }
+
+.cdr__gallery { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 16px; align-items: end; margin-top: clamp(3.5rem, 7vw, 6rem); }
+.cdr__gallery .ang__fill { aspect-ratio: 4 / 3; padding: 4%; }
+.cdr__gallery .ang:nth-child(3) .ang__fill { aspect-ratio: 4 / 5; }
+
+@media (max-width: 760px) {
+  .cdr__grid { display: flex; flex-direction: column; gap: 0; }
+  .cdr__pair { grid-template-columns: 1fr; }
+  .cdr__pair .cdr__now { order: -1; }
+  .shifts { grid-template-columns: 1fr; }
+  .shift { padding: 20px; }
+  .cdr__stats { grid-template-columns: 1fr; }
+  .cdr__gallery { grid-template-columns: 1fr 1fr; }
+  .cdr__gallery .ang:first-child { grid-column: 1 / -1; }
+  .cdr__gallery .ang:nth-child(3) .ang__fill { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .shifts { grid-template-columns: 1fr; }
+  .cdr__also, .cdr__stats, .cdr__road, .cdr__risks { grid-column: 1 / -1; }
 }
