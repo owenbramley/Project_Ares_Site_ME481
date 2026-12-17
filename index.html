@@ -38,10 +38,10 @@
     <a class="folder" href="#cdr" style="--f:var(--shell);--fi:var(--paper);--tab:30%;--n:5"><span class="folder__tab">What changed at CDR</span></a>
     <div class="folder folder--front" style="--f:var(--rust);--fi:var(--paper);--tab:4%;--n:6">
       <a class="folder__tab" href="#drop">The drop</a>
-      <a class="button" href="#drop">Fall 40 metres</a>
+      <a class="button" href="#drop">Watch the drop</a>
     </div>
   </nav>
-  <img class="hero__lander" src="assets/renders/cdr-hero.webp" width="1202" height="882" alt="CAD render of the Ares lander as of the Critical Design Review, standing on four legs with its ramp down and the rover inside" fetchpriority="high">
+  <img class="hero__lander" src="assets/renders/v3-cut-hero.webp" width="1432" height="917" alt="CAD render of the Ares lander as of December 2026, standing on four legs with its ramp down, flag up and the rover inside" fetchpriority="high">
 </header>
 
 <main>
@@ -87,54 +87,30 @@
   </div>
 </section>
 
-<!-- ============ THE DROP: scroll is altitude ============ -->
-<section class="drop" id="drop" aria-labelledby="drop-h">
-  <div class="drop__stage">
-    <div class="drop__ground" aria-hidden="true"></div>
-    <h2 class="drop__title" id="drop-h">The drop, scrolled</h2>
-
-    <div class="drop__readout" aria-hidden="true">
-      <span class="drop__value display nums"><span data-value>40.0</span><span class="drop__unit" data-unit>m</span></span>
-      <span class="drop__speed nums" data-speed>Altitude, held under the drone</span>
+<!-- ============ THE DROP: the CONOPS animation ============ -->
+<section class="conops" id="drop" aria-labelledby="drop-h">
+  <div class="conops__grid wrap">
+    <div class="conops__head" data-reveal>
+      <h2 class="head" id="drop-h">The drop, start to finish</h2>
+      <p>The whole mission in 72 seconds, rendered from our December CAD: up under the drone, release, parachute, legs, touchdown, rover out, pictures and the flag. The descent follows our design-review numbers: release at 30&nbsp;m, the canopy cut away 2&nbsp;m up, touchdown at 7.5&nbsp;m/s.</p>
     </div>
 
-    <ol class="drop__phases">
-      <li class="phase">
-        <figure class="phase__media phase__media--photo"><img src="assets/found/hexacopter-dji-s800-alexander-glinz.jpg" width="1000" height="666" alt="A six-rotor DJI S800 hexacopter in flight against a blue sky" loading="lazy"><figcaption class="small">A DJI S800 hexacopter in flight. Alexander Glinz, CC BY-SA 3.0 AT.</figcaption></figure>
-        <div class="phase__text"><p class="phase__mark small">40 m</p><h3>Release</h3><p>A servo on the lander’s roof pulls a pin and the drone’s tether lets go. Telemetry runs at 10&nbsp;Hz: acceleration, pressure, temperature, and CO₂ once a second.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media phase__media--photo"><img src="assets/found/hirise-msl-parachute.jpg" width="1920" height="1273" alt="Orbital photograph of NASA's Curiosity rover descending under its parachute over Mars, 2012" loading="lazy"><figcaption class="small">Curiosity under its parachute, seen from orbit in 2012. NASA/JPL/University of Arizona.</figcaption></figure>
-        <div class="phase__text"><p class="phase__mark small">38 m</p><h3>Chute out</h3><p>A servo opens the canister hatch and a spring throws out the 1.83&nbsp;m parachute. Ours opens a few metres below the drone, not eleven kilometres up.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media"><img src="assets/renders/pdr-underside.webp" width="887" height="810" alt="Render from below showing the four deployed tripod legs" loading="lazy"></figure>
-        <div class="phase__text"><p class="phase__mark small">30 m</p><h3>Legs down</h3><p>Two seconds after release a solenoid lock lets go and spring-loaded struts swing the four tripod legs out into a wide stance.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media phase__media--photo"><video src="assets/jezero-descent.mp4" poster="assets/jezero-descent-poster.jpg" width="480" height="384" muted loop playsinline preload="none" aria-label="Footage from Perseverance's downward camera as it descended to Jezero Crater"></video><figcaption class="small">Perseverance's own descent camera, Jezero Crater, 2021. NASA/JPL-Caltech.</figcaption></figure>
-        <div class="phase__text"><p class="phase__mark small">15 m</p><h3>Live video</h3><p>A RunCam streams the fall to the ground on analog 5.8&nbsp;GHz. Commands and telemetry ride XBee radios at 900&nbsp;MHz on separate hardware, so one can fail without the other.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media phase__media--plate"><img src="assets/renders/xray-rover.webp" width="1800" height="1471" alt="Ghosted render of the lander showing the rover packed inside" loading="lazy"></figure>
-        <div class="phase__text"><p class="phase__mark small">2 m</p><h3>Cut away</h3><p>When the barometer, ultrasonic and time-of-flight sensors agree the ground is 2 to 3&nbsp;metres away, a solenoid pin drops the parachute, so it can’t drape over the lander or drag it sideways.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media"><img src="assets/renders/pdr-iso.webp" width="741" height="658" alt="Three-quarter render of the lander standing on its four legs" loading="lazy"></figure>
-        <div class="phase__text"><p class="phase__mark small">0 m</p><h3>Touchdown</h3><p>Upright, on its legs, under 8&nbsp;m/s. Honeycomb inside each central strut crushes to soak up as much as 192&nbsp;J, then a spring levels the body.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media"><img src="assets/renders/pdr-side-ramp.webp" width="1042" height="856" alt="Side render of the lander with its ramp swung down to the ground" loading="lazy"></figure>
-        <div class="phase__text"><p class="phase__mark small">T+10:00</p><h3>Ramp down</h3><p>On the GO TO DEPLOY command, or on its own after ten minutes, a solenoid retracts and a torsion spring swings the ramp to the ground.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media"><img src="assets/renders/pdr-front-rover.webp" width="1096" height="823" alt="Front render of the lander with the rover inside, ready to drive out" loading="lazy"></figure>
-        <div class="phase__text"><p class="phase__mark small">T+11:00</p><h3>Rover out</h3><p>A Raspberry Pi&nbsp;4 rover with 360° LiDAR drives down, circles the lander at least a metre out and shoots a 360° panorama of the site.</p></div>
-      </li>
-      <li class="phase">
-        <figure class="phase__media"><img src="assets/renders/pdr-front.webp" width="1107" height="830" alt="Front render of the lander with the flag raised" loading="lazy"></figure>
-        <div class="phase__text"><p class="phase__mark small">T+12:00</p><h3>Flag up</h3><p>Two minutes after the rover leaves, a servo swings the printed flag to vertical. A minute later the rover photographs the lander. Mission complete.</p></div>
-      </li>
+    <figure class="conops__player" data-reveal>
+      <video data-conops src="assets/video/ares-conops-720p.mp4" poster="assets/video/ares-conops-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="Animation of the Ares mission: drone flight, release, parachute descent, touchdown, rover deployment, imaging and flag"></video>
+      <figcaption class="small conops__cap"><span>Blender render of Team DSLR’s CAD. Some shots are slowed down or sped up, as labelled.</span><a class="link" href="assets/video/ares-conops-1080p.mp4">Watch in 1080p</a></figcaption>
+    </figure>
+
+    <ol class="steps" aria-label="Jump to a step">
+      <li><button type="button" data-t="4.4"><span class="nums">0:04</span>Up under the drone<small>A DJI Agras T10 carries the lander to 30–40&nbsp;m.</small></button></li>
+      <li><button type="button" data-t="9.9"><span class="nums">0:10</span>Release and parachute<small>A servo lock lets go and a static line on the drone pulls the parachute bag out.</small></button></li>
+      <li><button type="button" data-t="21.3"><span class="nums">0:21</span>Legs out<small>The four legs swing down under the 1.83&nbsp;m canopy, at about 4&nbsp;m/s.</small></button></li>
+      <li><button type="button" data-t="26.8"><span class="nums">0:27</span>Cut away<small>Two metres up, a servo pin drops the parachute so it can’t drag the lander.</small></button></li>
+      <li><button type="button" data-t="29.2"><span class="nums">0:29</span>Touchdown<small>7.5&nbsp;m/s, under the 8&nbsp;m/s limit. Rubber springs in the legs take the hit.</small></button></li>
+      <li><button type="button" data-t="35.9"><span class="nums">0:36</span>Ramp down<small>The ramp swings to the ground on its hinge.</small></button></li>
+      <li><button type="button" data-t="38.6"><span class="nums">0:39</span>Rover out<small>Freed from its brackets, the rover drives down the ramp.</small></button></li>
+      <li><button type="button" data-t="43.2"><span class="nums">0:43</span>Picture of the lander<small>A metre out, the rover turns and photographs the lander.</small></button></li>
+      <li><button type="button" data-t="50.5"><span class="nums">0:51</span>Around the site<small>It loops the lander, stopping to image the site facing outward.</small></button></li>
+      <li><button type="button" data-t="63.3"><span class="nums">1:03</span>Flag up<small>The flag swings out through the doorway and up. Mission complete.</small></button></li>
     </ol>
   </div>
 </section>
@@ -252,7 +228,7 @@
         <p class="small"><span>November</span><span>PDR</span></p>
       </div>
       <div class="cdr__now">
-        <img src="assets/renders/cdr-iso.webp" width="1403" height="880" alt="The lander at the Critical Design Review: ramp down with a lightened lattice, rover inside, new leg shock absorbers" loading="lazy">
+        <img src="assets/renders/v3-cut-iso.webp" width="1486" height="913" alt="The lander in December 2026: ramp down with a lightened lattice, rover inside, flag up, new leg shock absorbers" loading="lazy">
         <p class="small"><span>December</span><span>CDR</span></p>
       </div>
     </figure>
@@ -343,9 +319,9 @@
     </div>
 
     <div class="cdr__gallery">
-      <figure class="ang" data-reveal style="--tf:var(--sun)"><div class="ang__fill"><img src="assets/renders/cdr-hero.webp" width="1202" height="882" alt="Three-quarter front view of the CDR lander with the lattice ramp down and the rover inside" loading="lazy"></div><figcaption class="small"><span>Ramp down, rover in</span><span>Dec 2026</span></figcaption></figure>
-      <figure class="ang" data-reveal style="--tf:var(--bone-2)"><div class="ang__fill"><img src="assets/renders/cdr-rear.webp" width="1184" height="915" alt="Rear three-quarter view of the CDR lander showing the roof, the release mount and the legs" loading="lazy"></div><figcaption class="small"><span>From the back</span><span>Dec 2026</span></figcaption></figure>
-      <figure class="ang" data-reveal style="--tf:var(--paper)"><div class="ang__fill"><img src="assets/renders/cdr-front.webp" width="1280" height="666" alt="Front view of the CDR lander with the ramp stowed and the rover packed inside" loading="lazy"></div><figcaption class="small"><span>Front, ramp stowed</span><span>Dec 2026</span></figcaption></figure>
+      <figure class="ang ang--scene" data-reveal><div class="ang__fill"><img src="assets/renders/v3-rover-out.webp" width="1400" height="1050" alt="The lander on the Mars-coloured ground with legs and ramp deployed and the rover driven out in front" loading="lazy"></div><figcaption class="small"><span>Rover out</span><span>Dec 2026</span></figcaption></figure>
+      <figure class="ang ang--scene" data-reveal><div class="ang__fill"><img src="assets/renders/v3-t10-sling.webp" width="1050" height="1400" alt="The stowed lander hanging under a DJI Agras T10 drone on its tether" loading="lazy"></div><figcaption class="small"><span>Under the drone</span><span>Dec 2026</span></figcaption></figure>
+      <figure class="ang ang--scene" data-reveal><div class="ang__fill"><img src="assets/renders/v3-descent-close.webp" width="1050" height="1400" alt="The lander descending under its red and yellow parachute with the legs out" loading="lazy"></div><figcaption class="small"><span>Under the canopy</span><span>Dec 2026</span></figcaption></figure>
     </div>
   </div>
 </section>

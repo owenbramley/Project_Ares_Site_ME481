@@ -194,7 +194,7 @@ const g = 9.81;
   const jump = document.querySelector('[data-jump]');
   const hero = document.querySelector('.hero');
   const status = document.getElementById('status');
-  const drop = document.querySelector('.drop');
+  const drop = document.querySelector('.conops');
   const foot = document.querySelector('.foot');
   if (!jump || !hero || !status || !('IntersectionObserver' in window)) return;
   const seen = new Map();
@@ -318,4 +318,26 @@ const g = 9.81;
   if (!('IntersectionObserver' in window)) { go(); return; }
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: '900px 0px' });
   io.observe(mv);
+})();
+
+/* ---------- 6. the CONOPS animation: chapter buttons, play while in view ---------- */
+(() => {
+  const v = document.querySelector('[data-conops]');
+  if (!v) return;
+  const btns = [...document.querySelectorAll('.steps [data-t]')];
+  const ts = btns.map((b) => +b.dataset.t);
+  btns.forEach((b) => b.addEventListener('click', () => { v.currentTime = +b.dataset.t; v.play().catch(() => {}); }));
+  const mark = () => {
+    let k = -1;
+    ts.forEach((t, i) => { if (v.currentTime >= t - 0.05) k = i; });
+    btns.forEach((b, i) => b.classList.toggle('is-on', i === k));
+  };
+  v.addEventListener('timeupdate', mark);
+  v.addEventListener('seeked', mark);
+  if (reduce || !('IntersectionObserver' in window)) return;
+  let started = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !started) { started = true; v.play().catch(() => {}); }
+    else if (!e.isIntersecting && !v.paused) v.pause();
+  }, { threshold: 0.6 }).observe(v);
 })();
