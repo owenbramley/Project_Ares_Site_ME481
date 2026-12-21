@@ -303,8 +303,30 @@ const g = 9.81;
 (() => {
   const mv = document.querySelector('.stage__model');
   if (!mv) return;
+  // Turn the camera, not the model: the lander's shadow is part of the Mars panorama,
+  // so the built-in auto-rotate would spin the lander away from its shadow.
+  const orbit = () => {
+    let last = 0, rest = performance.now() + 1500, seen = true, held = false;
+    addEventListener('pointerup', () => { if (held) { held = false; rest = performance.now() + 2500; } });
+    addEventListener('pointercancel', () => { if (held) { held = false; rest = performance.now() + 2500; } });
+    mv.addEventListener('pointerdown', () => { held = true; });
+    mv.addEventListener('keydown', () => { rest = performance.now() + 2500; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(mv);
+    const step = (t) => {
+      const dt = Math.min(t - last, 100) / 1000; last = t;
+      if (seen && !held && t > rest) {
+        const o = mv.getCameraOrbit();
+        mv.cameraOrbit = `${o.theta + dt * Math.PI / 18}rad ${o.phi}rad ${o.radius}m`;
+        mv.jumpCameraToGoal();
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
   const go = () => {
     if (go.done) return; go.done = true;
+    // sharper ground for big screens; phones keep the 4K panorama
+    if (matchMedia('(min-width: 761px)').matches) mv.setAttribute('skybox-image', 'assets/model/mars-sky-v4-8k.webp');
     const s = document.createElement('script');
     s.type = 'module';
     s.src = 'https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js';
@@ -314,6 +336,7 @@ const g = 9.81;
     mv.setAttribute('src', mv.dataset.src);
     // the AR button only where AR can actually start (phones and headsets)
     mv.addEventListener('load', () => mv.classList.toggle('can-ar', !!mv.canActivateAR), { once: true });
+    if (!reduce) mv.addEventListener('load', orbit, { once: true });
   };
   if (!('IntersectionObserver' in window)) { go(); return; }
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: '900px 0px' });

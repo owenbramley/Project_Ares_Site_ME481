@@ -192,12 +192,11 @@
     <p class="machine__text" data-reveal>The shell <span class="slot" style="--tf:var(--bone)"><img src="assets/renders/shell-exploded.webp" alt="" width="1735" height="1635"></span> is folded from 2&nbsp;mm aluminium sheet and riveted. Legs <span class="slot" style="--tf:var(--sun)"><img src="assets/renders/pdr-underside.webp" alt="" width="887" height="810"></span> crush honeycomb, a spring swings the ramp down <span class="slot" style="--tf:var(--rust)"><img src="assets/renders/pdr-side-ramp.webp" alt="" width="1042" height="856"></span> and a rover drives out.</p>
 
     <figure class="stage" data-reveal>
-      <model-viewer class="stage__model" data-src="assets/model/ares-lander.glb" poster="assets/model/ares-lander-poster.webp"
+      <model-viewer class="stage__model" data-src="assets/model/ares-lander-v4.glb" poster="assets/model/ares-lander-v4-poster.webp"
         alt="3D model of the Ares lander from the December 2026 CAD, legs out, ramp down, flag up and the rover inside. Drag to turn it."
-        camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
-        auto-rotate auto-rotate-delay="2500" rotation-per-second="10deg"
-        camera-orbit="-30deg 80deg 88%" field-of-view="26deg" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 92deg auto"
-        skybox-image="assets/model/mars-sky.jpg" skybox-height="1.2m" exposure="1.35" shadow-intensity="1.1" shadow-softness="0.7"
+        camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none"
+        camera-orbit="-30deg 80deg 76%" field-of-view="26deg" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 92deg auto"
+        skybox-image="assets/model/mars-sky-v4.webp" environment-image="assets/model/mars-light-v4.hdr" skybox-height="1.2m" exposure="1" shadow-intensity="0"
         ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" loading="eager" reveal="auto">
         <button class="button stage__ar" slot="ar-button" type="button">Put it on your floor, full size</button>
       </model-viewer>
@@ -491,12 +490,12 @@
 <section class="angles" id="angles" aria-labelledby="angles-h">
   <div class="angles__grid wrap">
     <h2 class="head angles__h" id="angles-h" data-reveal>Every angle</h2>
-    <figure class="ang ang--a" data-reveal style="--tf:var(--paper)"><div class="ang__fill"><img src="assets/renders/pdr-side-flag.webp" width="823" height="703" alt="Ghosted view showing the printed electronics module behind the shell" loading="lazy"></div><figcaption class="small"><span>Electronics module, ghosted</span><span>Nov 2026</span></figcaption></figure>
-    <figure class="ang ang--b" data-reveal style="--tf:var(--bone-2)"><div class="ang__fill"><img src="assets/renders/pdr-front.webp" width="1107" height="830" alt="Front view with the flag raised and the parachute canister on top" loading="lazy"></div><figcaption class="small"><span>Front, flag up</span><span>Nov 2026</span></figcaption></figure>
-    <figure class="ang ang--c" data-reveal style="--tf:var(--rust)"><div class="ang__fill"><img src="assets/renders/pdr-underside.webp" width="887" height="810" alt="View from below showing four tripod legs and their struts" loading="lazy"></div><figcaption class="small"><span>Legs, from below</span><span>Nov 2026</span></figcaption></figure>
-    <figure class="ang ang--d" data-reveal style="--tf:var(--sun)"><div class="ang__fill"><img src="assets/renders/xray-rover.webp" width="1800" height="1471" alt="Ghosted view showing the rover packed inside the lander" loading="lazy"></div><figcaption class="small"><span>Rover, packed</span><span>Nov 2026</span></figcaption></figure>
-    <figure class="ang ang--e" data-reveal style="--tf:var(--paper)"><div class="ang__fill"><img src="assets/renders/cutaway-electronics.webp" width="1800" height="1391" alt="Cutaway of the electronics module with the Raspberry Pi 4 and sensor boards" loading="lazy"></div><figcaption class="small"><span>Pi 4 and sensor boards</span><span>Nov 2026</span></figcaption></figure>
-    <figure class="ang ang--f" data-reveal style="--tf:var(--bone-2)"><div class="ang__fill"><img src="assets/renders/pdr-side-ramp.webp" width="1042" height="856" alt="Side view with the ramp lowered" loading="lazy"></div><figcaption class="small"><span>Side, ramp down</span><span>Nov 2026</span></figcaption></figure>
+    <figure class="ang ang--a" data-reveal style="--tf:var(--paper)"><div class="ang__fill"><img src="assets/renders/dec-module.webp" width="1600" height="1150" alt="The printed electronics module on its own, with two antennas, charging ports and a power button on its sloped panel" loading="lazy"></div><figcaption class="small"><span>Electronics module</span><span>Dec 2026</span></figcaption></figure>
+    <figure class="ang ang--b" data-reveal style="--tf:var(--bone-2)"><div class="ang__fill"><img src="assets/renders/dec-front.webp" width="1600" height="913" alt="Front view with the ramp down, the flag up and the rover inside" loading="lazy"></div><figcaption class="small"><span>Front, flag up</span><span>Dec 2026</span></figcaption></figure>
+    <figure class="ang ang--c" data-reveal style="--tf:var(--rust)"><div class="ang__fill"><img src="assets/renders/dec-legs-below.webp" width="1600" height="1362" alt="View from below showing the four legs, their round footpads and the ramp" loading="lazy"></div><figcaption class="small"><span>Legs, from below</span><span>Dec 2026</span></figcaption></figure>
+    <figure class="ang ang--d" data-reveal style="--tf:var(--sun)"><div class="ang__fill"><img src="assets/renders/dec-rover.webp" width="1600" height="1245" alt="The four-wheeled rover on its own, with its camera and circuit boards on top" loading="lazy"></div><figcaption class="small"><span>The rover</span><span>Dec 2026</span></figcaption></figure>
+    <figure class="ang ang--e" data-reveal style="--tf:var(--paper)"><div class="ang__fill"><img src="assets/renders/dec-boards.webp" width="1600" height="1109" alt="The Raspberry Pi 4 and sensor boards from inside the electronics module, shown without the case" loading="lazy"></div><figcaption class="small"><span>Pi 4 and sensor boards</span><span>Dec 2026</span></figcaption></figure>
+    <figure class="ang ang--f" data-reveal style="--tf:var(--bone-2)"><div class="ang__fill"><img src="assets/renders/dec-side-ramp.webp" width="1600" height="1067" alt="Side view with the ramp lowered and the legs out" loading="lazy"></div><figcaption class="small"><span>Side, ramp down</span><span>Dec 2026</span></figcaption></figure>
   </div>
 </section>
 
