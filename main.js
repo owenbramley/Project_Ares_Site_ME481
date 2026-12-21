@@ -173,7 +173,7 @@ const g = 9.81;
     'Our first panels, cut and bent.',
     'Blind rivets, the kind that hold our panels. Photo: Fructibus, CC0.',
     'One of our parts printing on a Prusa i3.',
-    'Our electronics module in CAD: Pi 4 above, sensor boards below.',
+    'Inside our electronics module, in CAD: Pi 4 in the middle, sensor boards around it.',
     'The grass strip in Kailua, where the drops happen.',
   ];
   const rows = list.querySelectorAll('.index__row');
