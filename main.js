@@ -151,9 +151,8 @@ const g = 9.81;
     put('vt', vt.toFixed(1)); put('vtd', vtd.toFixed(1)); put('ke', Math.round(ke)); put('area', A.toFixed(2));
     let verdict;
     if (vtd <= 5) verdict = 'Gentle. Well inside the limit, but that is a big canopy to pack.';
-    else if (vtd <= 7.5) verdict = 'Inside the 8 m/s limit with room to spare.';
-    else if (vtd <= 8.0) verdict = 'Inside the 8 m/s limit, just.';
-    else verdict = `Too fast by ${(vtd - 8).toFixed(1)} m/s. Bigger canopy, or cut away lower.`;
+    else if (vtd <= 8.0) verdict = `Inside the 8 m/s limit, with ${Math.floor((8 - vtd) / 8 * 100)}% to spare.`;
+    else verdict = `Too fast by ${(vtd - 8).toFixed(1)} m/s. Bigger canopy, or let it go lower.`;
     put('verdict', verdict);
     root.classList.toggle('is-fail', vtd > 8);
   }
@@ -299,6 +298,14 @@ const g = 9.81;
     });
 })();
 
+/* ---------- augmented reality: which phone is this? The links themselves need no viewer script ---------- */
+(() => {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (/Android/.test(ua)) document.documentElement.classList.add('has-android');
+  else if (ios) document.documentElement.classList.add('has-ios');
+})();
+
 /* ---------- 7. the 3D lander: load the viewer only as it comes near ---------- */
 (() => {
   const mv = document.querySelector('.stage__model');
@@ -334,8 +341,6 @@ const g = 9.81;
     // a tall phone frame needs the camera further back to keep the legs in
     if (matchMedia('(max-width: 760px)').matches) mv.setAttribute('camera-orbit', '-30deg 80deg 125%');
     mv.setAttribute('src', mv.dataset.src);
-    // the AR button only where AR can actually start (phones and headsets)
-    mv.addEventListener('load', () => mv.classList.toggle('can-ar', !!mv.canActivateAR), { once: true });
     if (!reduce) mv.addEventListener('load', orbit, { once: true });
   };
   if (!('IntersectionObserver' in window)) { go(); return; }

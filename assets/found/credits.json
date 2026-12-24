@@ -1,27 +1,5 @@
 [
   {
-    "file": "assets/found/hirise-msl-parachute.jpg",
-    "media": "image",
-    "ref": "commons:20555973",
-    "title": "HiRISE image of MSL during EDL",
-    "creator": "NASA/JPL/University of Arizona/HiRISE Team",
-    "creatorUrl": null,
-    "date": "2012-08-06",
-    "license": "public domain",
-    "licenseCode": "pd",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "creditRequired": false,
-    "page": "https://commons.wikimedia.org/wiki/File:HiRISE_image_of_MSL_during_EDL.png",
-    "via": "Wikimedia Commons",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/HiRISE_image_of_MSL_during_EDL.png/1920px-HiRISE_image_of_MSL_during_EDL.png",
-    "width": 1920,
-    "height": 1273,
-    "bytes": 1094681,
-    "credit": "\"HiRISE image of MSL during EDL\" by NASA/JPL/University of Arizona/HiRISE Team, public domain, via Wikimedia Commons",
-    "notes": [],
-    "saved": "2026-11-12T08:23:29.315Z"
-  },
-  {
     "file": "assets/found/koolau-mountains-over-kawainui-marsh-eric-tessmer.jpg",
     "media": "image",
     "ref": "commons:56333619",
@@ -64,12 +42,5 @@
     "credit": "\"A stack of blind rivets 2017\" by Fructibus, CC0, via Wikimedia Commons",
     "notes": [],
     "saved": "2026-11-12T08:23:31.870Z"
-  },
-  {
-    "file": "assets/found/hexacopter-dji-s800-alexander-glinz.jpg",
-    "title": "Hexacopter Multicopter DJI-S800 on-air",
-    "author": "Alexander Glinz",
-    "license": "CC BY-SA 3.0 AT",
-    "source": "https://commons.wikimedia.org/wiki/File:Hexacopter_Multicopter_DJI-S800_on-air_credit_Alexander_Glinz.jpg"
   }
 ]

@@ -54,7 +54,19 @@ put a copy of the manifest at `wiki/files/_wiki/manifest.json` (ignored by Git a
 
 The "Where we stand" section is the status page for sponsors: mass, money and schedule. Update
 its numbers and the "Updated …" date after each design review, using the figures in the review
-report (the November 2026 numbers come from the Preliminary Design Review).
+report. The December 2026 numbers come from the Critical Design Review report; the money comes from the
+vendors tab of the team budget sheet, which is newer than the report.
+
+Pictures, models and video in `assets/` cache for a week, so give a changed file a new name.
+The `v5-*` renders and the AR model come from the scripts in
+`Design Images:Renderings/Lander on Mars/v5-scripts/` in the ME 481 folder.
+
+## The AR view
+
+The panel under the 3D lander opens `ares-lander-ar-v5.usdz` in Quick Look on iPhone and
+`ares-lander-ar-v5.glb` in Scene Viewer on Android; other screens get a QR code to `/#ar`. Both
+models are at real size without the Mars soil. The Android link holds the full areslander.space
+address, so it only works once the model is live.
 
 ## Before launch
 
@@ -66,5 +78,5 @@ report (the November 2026 numbers come from the Preliminary Design Review).
 
 ## Credits
 
-Renders are Team DSLR's own CAD. Other pictures and the descent clip are credited in the page
+Renders are Team DSLR's own CAD. The two stock pictures are credited in the page
 footer and listed in `assets/found/credits.json`.
