@@ -63,6 +63,9 @@ their links in `index.html` whenever either file changes.
 The `v5-*` renders and the AR model come from the scripts in
 `Design Images:Renderings/Lander on Mars/v5-scripts/` in the ME 481 folder.
 
+The mission video on the site has no titles or telemetry, because the step list beside it covers them.
+It is built by `scripts/hud_clean.py` in the CONOPS Animation folder; the titled version stays there.
+
 ## The AR view
 
 The panel under the 3D lander opens `ares-lander-ar-v5.usdz` in Quick Look on iPhone and
