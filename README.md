@@ -58,6 +58,8 @@ report. The December 2026 numbers come from the Critical Design Review report; t
 vendors tab of the team budget sheet, which is newer than the report.
 
 Pictures, models and video in `assets/` cache for a week, so give a changed file a new name.
+Cloudflare lets browsers keep `styles.css` and `main.js` for four hours, so change the `?v=` date on
+their links in `index.html` whenever either file changes.
 The `v5-*` renders and the AR model come from the scripts in
 `Design Images:Renderings/Lander on Mars/v5-scripts/` in the ME 481 folder.
 
